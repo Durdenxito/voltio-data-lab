@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv",
   "source_sha256": "9d8efc4a9b1cc2ffdfa7f7f6f1e171b2922e0be2d97c0edf2982e874357ed6de",
-  "extracted_at": "2026-11-27T23:07:16.024473+00:00",
+  "extracted_at": "2026-11-27T23:07:59.836107+00:00",
   "pipeline_version": "1.0.0",
   "duckdb_version": "2.0.1",
   "source_bytes": 9081888,
