@@ -12,14 +12,14 @@ def api(path,body=None,method=None):
 try: parent=api('git/ref/heads/data')['object']['sha'];exists=True
 except HTTPError as error:
     if error.code!=404:raise
-    parent=api('git/ref/heads/main')['object']['sha'];exists=False
+    parent=None;exists=False
 tree=[]
 for file in sorted(Path('artifacts/data').iterdir()):
     if file.is_file():
         blob=api('git/blobs',{'content':base64.b64encode(file.read_bytes()).decode(),'encoding':'base64'})
         tree.append({'path':file.name,'mode':'100644','type':'blob','sha':blob['sha']})
 tree_sha=api('git/trees',{'tree':tree})['sha']
-commit=api('git/commits',{'message':'Actualiza datos energeticos validados','tree':tree_sha,'parents':[parent]})['sha']
+commit=api('git/commits',{'message':'Actualiza datos energeticos validados','tree':tree_sha,'parents':[parent] if parent else []})['sha']
 if exists:api('git/refs/heads/data',{'sha':commit,'force':False},'PATCH')
 else:api('git/refs',{'ref':'refs/heads/data','sha':commit})
 print('Rama data publicada: '+commit)
