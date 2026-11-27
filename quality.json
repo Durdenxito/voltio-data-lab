@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "raw_rows": 19494,
+  "silver_rows": 7731,
+  "countries": 220,
+  "years": [
+    1990,
+    2025
+  ],
+  "duplicates": 0,
+  "nulls": {
+    "generation": 1534,
+    "renewables": 1575,
+    "perCapita": 161,
+    "carbon": 2040
+  },
+  "checks": [
+    "required_columns",
+    "numeric_types",
+    "integer_years",
+    "nonempty_result",
+    "unique_country_year",
+    "country_name",
+    "finite_nonnegative_metrics",
+    "share_bounds"
+  ]
+}

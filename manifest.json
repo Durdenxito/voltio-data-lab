@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "source": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv",
+  "source_sha256": "9d8efc4a9b1cc2ffdfa7f7f6f1e171b2922e0be2d97c0edf2982e874357ed6de",
+  "extracted_at": "2026-11-27T23:07:16.024473+00:00",
+  "pipeline_version": "1.0.0",
+  "duckdb_version": "2.0.1",
+  "source_bytes": 9081888,
+  "source_rows": 19494,
+  "silver_rows": 7731,
+  "countries": 220,
+  "years": [
+    1990,
+    2025
+  ],
+  "checks": [
+    "required_columns",
+    "numeric_types",
+    "integer_years",
+    "nonempty_result",
+    "unique_country_year",
+    "country_name",
+    "finite_nonnegative_metrics",
+    "share_bounds"
+  ],
+  "license_note": "Our World in Data y proveedores originales. Consultar sources.csv y codebook.csv; conservar sus atribuciones.",
+  "files": {
+    "codebook.csv": "5f317a6ff105e071e272677c268016d9d2ead69466c4f8ef1ceab054b90e9f26",
+    "gold.json": "3489ec36726a3eaa0cf1836edcd58044231294c4a46d373f01ebb6c810e291b4",
+    "quality.json": "f973e8ced6d6a44d366449fac45b580b131035b41b3f937eaa8baddab1880eb3",
+    "silver.parquet": "46a5b9ac0745fc853243771ed6da2fcf15c33ace13f0fa35378aadc19a846ee3",
+    "sources.csv": "7017643d7cc64ac49c553fff709fc27b8e2710d724768748060ca41138a33135"
+  }
+}
