@@ -31,7 +31,8 @@ class PipelineTests(unittest.TestCase):
     def test_share_bounds(self):
         with self.assertRaises(ValueError):self.run_data([{**self.rows[0],'renewables_electricity_share_pct':'101'}])
     def test_fractional_year_fails(self):
-        with self.assertRaisesRegex(ValueError,'Años'):self.run_data([{**self.rows[0],'year':'2024.5'}])
+        for value in ['2024.5','NaN','Infinity']:
+            with self.subTest(value=value),self.assertRaisesRegex(ValueError,'Años'):self.run_data([{**self.rows[0],'year':value}])
     def test_aggregates_and_old_years_excluded(self):
         q=self.run_data(self.rows+[{**self.rows[0],'iso_code':'OWID_WRL','country':'World'},{**self.rows[0],'year':'1980'}]);self.assertEqual(q['raw_rows'],4);self.assertEqual(q['silver_rows'],2)
     def test_empty_result_fails(self):

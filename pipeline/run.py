@@ -34,7 +34,7 @@ def transform(source, output):
         for column in ['year',*METRICS.values()]:
             invalid=db.execute(f'SELECT count(*) FROM raw WHERE "{column}" IS NOT NULL AND trim("{column}") != \'\' AND try_cast("{column}" AS DOUBLE) IS NULL').fetchone()[0]
             if invalid: raise ValueError(f'Valores no numéricos en {column}: {invalid}')
-        invalid_years=db.execute('SELECT count(*) FROM raw WHERE try_cast(year AS DOUBLE) IS NULL OR try_cast(year AS DOUBLE) != trunc(try_cast(year AS DOUBLE))').fetchone()[0]
+        invalid_years=db.execute('SELECT count(*) FROM raw WHERE try_cast(year AS DOUBLE) IS NULL OR NOT isfinite(try_cast(year AS DOUBLE)) OR try_cast(year AS DOUBLE) != trunc(try_cast(year AS DOUBLE))').fetchone()[0]
         if invalid_years: raise ValueError('Años ausentes o fraccionarios.')
         db.execute(Path(__file__).with_name('transform.sql').read_text(encoding='utf-8'))
         rows=db.execute('SELECT * FROM silver').fetchall(); names=[c[0] for c in db.description]
