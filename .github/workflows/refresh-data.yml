@@ -1,0 +1,47 @@
+name: Actualizar datos y publicar
+on:
+  push:
+    branches: [main]
+    paths: ['pipeline/**', 'scripts/**', 'web/**', 'tests/**', 'requirements.txt', '.github/workflows/**']
+  schedule:
+    - cron: '15 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Extraer, transformar y validar
+        run: python -m pipeline.run
+      - name: Conservar origen y reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bronze-y-validacion
+          path: artifacts/
+          retention-days: 30
+      - name: Persistir datos aprobados en rama data
+        run: python scripts/publish_data.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  publish:
+    needs: process
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
